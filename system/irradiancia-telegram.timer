@@ -1,0 +1,10 @@
+[Unit]
+Description=Temporizador diario de envio de irradiancia
+
+[Timer]
+OnCalendar=*-*-* 00:05:00
+Persistent=true
+Unit=irradiancia-telegram.service
+
+[Install]
+WantedBy=timers.target
