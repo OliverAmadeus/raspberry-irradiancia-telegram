@@ -1,0 +1,13 @@
+[Unit]
+Description=Envio diario de archivos de irradiancia a Telegram
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=sisfijo
+Group=sisfijo
+WorkingDirectory=/opt/irradiancia-telegram
+ExecStart=/opt/irradiancia-telegram/venv/bin/python /opt/irradiancia-telegram/enviar_archivos.py
+StandardOutput=journal
+StandardError=journal
